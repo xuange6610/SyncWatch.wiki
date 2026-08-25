@@ -2,7 +2,7 @@
 
 和朋友、家人、情侣远程一起看电影。SyncWatch 是开源、自托管、跨平台的 Watch Party / 同步观影系统：房主启动自己的服务器，成员通过 Windows、Android、macOS 或浏览器加入同一房间，播放、暂停、拖动进度和倍速会保持同步。
 
-你的服务器、你的影片、你的数据。GitHub Pages 只能展示界面和教程，不能替代真实服务器；要创建房间、上传媒体、聊天和开启公网访问，请下载 [最新 Release](https://github.com/xuange6610-oss/SyncWatch/releases/latest) 或按部署教程运行自己的实例。
+你的服务器、你的影片、你的数据。GitHub Pages 只能展示界面和教程，不能替代真实服务器；要创建房间、上传媒体、聊天和开启公网访问，请下载 [最新 Release](https://github.com/xuange6610/SyncWatch/releases/latest) 或按部署教程运行自己的实例。
 
 ## Wiki 导航
 
@@ -30,20 +30,27 @@
 19. [云端媒体与商业部署](19-云端媒体与商业部署)
 20. [仓库文件地图](20-仓库文件地图)
 21. [发布文件完整说明](21-发布文件完整说明)
-22. [v2.1.7 更新公告](22-v2.1.7更新公告)
-23. [运行环境完整教程](23-运行环境完整教程)
-24. [参与贡献](24-参与贡献)
-25. [安全策略](25-安全策略)
-26. [产品说明](26-产品说明)
-27. [界面设计规范](27-界面设计规范)
-28. [社区行为准则](28-社区行为准则)
+22. [运行环境完整教程](23-运行环境完整教程)
+23. [参与贡献](24-参与贡献)
+24. [安全策略](25-安全策略)
+25. [产品说明](26-产品说明)
+26. [界面设计规范](27-界面设计规范)
+27. [社区行为准则](28-社区行为准则)
+28. [Wiki 维护与版本同步](31-Wiki维护与版本同步) - 每个版本更新后同步代码、测试、Markdown、GitHub Wiki 和 Pages HTML 的固定流程。
+
+## 版本公告
+
+- [v2.2.0 更新公告](30-v2.2.0更新公告)
+- [v2.1.9 更新公告](29-v2.1.9更新公告)
+- [v2.1.8 更新公告](29-v2.1.8更新公告)
+- [v2.1.7 更新公告](22-v2.1.7更新公告)
 
 ## 快速入口
 
 - 在线展示：[xuange6610.github.io/SyncWatch](https://xuange6610.github.io/SyncWatch/)
-- 源码仓库：[github.com/xuange6610-oss/SyncWatch](https://github.com/xuange6610-oss/SyncWatch)
-- 常见错误：[仓库文档](https://github.com/xuange6610-oss/SyncWatch/blob/main/docs/troubleshooting.md)
-- 使用技巧：[仓库文档](https://github.com/xuange6610-oss/SyncWatch/blob/main/docs/tips-and-advantages.md)
+- 源码仓库：[github.com/xuange6610/SyncWatch](https://github.com/xuange6610/SyncWatch)
+- 常见错误：[仓库文档](https://github.com/xuange6610/SyncWatch/blob/main/docs/troubleshooting.md)
+- 使用技巧：[仓库文档](https://github.com/xuange6610/SyncWatch/blob/main/docs/tips-and-advantages.md)
 
 ## 安全边界
 
