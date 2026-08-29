@@ -2,6 +2,7 @@
 
 SyncWatch同步观影 的 macOS 服务器和客户端使用 Electron，支持 Intel x64 与 Apple Silicon arm64。macOS 产物必须在 macOS 主机或 macOS CI 上构建，Windows 不能生成可运行、可签名和可 notarize 的 macOS DMG。
 
+
 ## 构建前
 
 1. 安装 Node.js 22+、Xcode Command Line Tools，并执行 `npm ci`。
@@ -16,40 +17,44 @@ SyncWatch同步观影 的 macOS 服务器和客户端使用 Electron，支持 In
 bash scripts/build-macos.sh
 ```
 
-在 Windows 或 Linux 上执行同一条命令会生成四个未签名、可直接解压运行的 macOS `.app` ZIP：脚本使用 Electron 官方 Darwin 运行时，保留框架符号链接，并把目标架构的 ffmpeg、ffprobe 和 cloudflared 一起放入服务器包。Windows/Linux 不能生成真实 DMG，也不能完成 Apple Developer ID 签名或公证；这几步必须在 macOS 主机或 macOS CI 上执行。
+在 Windows 或 Linux 上即使能组装测试用 Darwin `.app` ZIP，也不能证明它可在 Mac 启动，更不能把它作为正式 Release 资产。正式的客户端、服务器和完整离线版 DMG/ZIP 都必须在 macOS 主机或 macOS CI 上从最终 Tag 构建，并在目标架构验证；Windows/Linux 不能生成真实 DMG，也不能完成 Apple Developer ID 签名或公证。
 
-也可以在 Windows PowerShell 中只生成 ZIP：
+下面的 PowerShell 脚本只适合本地检查包结构，输出不得进入正式 Release：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-macos-portable.ps1
 ```
 
-发布到项目根目录的文件：
+生成到根目录 `dist/` 的文件：
 
-- `SyncWatch同步观影-服务器-v2.1.7-x64.dmg` / `.zip`
-- `SyncWatch同步观影-服务器-v2.1.7-arm64.dmg` / `.zip`
-- `SyncWatch同步观影-客户端-v2.1.7-x64.dmg` / `.zip`
-- `SyncWatch同步观影-客户端-v2.1.7-arm64.dmg` / `.zip`
+- `SyncWatch-Server-macOS-v2.2.6-x64.dmg` / `.zip`
+- `SyncWatch-Server-macOS-v2.2.6-arm64.dmg` / `.zip`
+- `SyncWatch-Client-macOS-v2.2.6-x64.dmg` / `.zip`
+- `SyncWatch-Client-macOS-v2.2.6-arm64.dmg` / `.zip`
+- `SyncWatch-Full-Offline-macOS-v2.2.6-x64.dmg` / `.zip`
+- `SyncWatch-Full-Offline-macOS-v2.2.6-arm64.dmg` / `.zip`
 
-`dist-mac-server` 与 `dist-mac-client` 中保留相同构建副本；ZIP 适合企业内部分发和自动化部署。当前 Windows 发布机只生成 Windows EXE、APK 和服务器部署包，不会伪造 macOS 文件。
+不再在项目根目录或 `dist-mac-*` 保留重复副本。ZIP 适合企业内部分发和完整离线包内嵌；Windows 发布机不会伪造 macOS 文件。
 
 GitHub Release 使用仅含 ASCII 的公共下载名，避免平台上传接口删除中文后造成客户端与服务器同名覆盖：
 
-- `SyncWatch-Server-macOS-v2.1.7-x64.dmg` / `.zip`
-- `SyncWatch-Server-macOS-v2.1.7-arm64.dmg` / `.zip`
-- `SyncWatch-Client-macOS-v2.1.7-x64.dmg` / `.zip`
-- `SyncWatch-Client-macOS-v2.1.7-arm64.dmg` / `.zip`
+- `SyncWatch-Server-macOS-v2.2.6-x64.dmg` / `.zip`
+- `SyncWatch-Server-macOS-v2.2.6-arm64.dmg` / `.zip`
+- `SyncWatch-Client-macOS-v2.2.6-x64.dmg` / `.zip`
+- `SyncWatch-Client-macOS-v2.2.6-arm64.dmg` / `.zip`
+- `SyncWatch-Full-Offline-macOS-v2.2.6-x64.dmg` / `.zip`
+- `SyncWatch-Full-Offline-macOS-v2.2.6-arm64.dmg` / `.zip`
 
 ## 下载产物如何发布
 
 服务器会自动检查以下位置（优先使用 DMG，没有 DMG 时使用 ZIP）：
 
 - 与服务器可执行文件同级的 `mac/`；
-- 项目根目录、`dist-mac-server/` 和 `dist-mac-client/`；
+- 项目根目录的 `dist/`；
 - 部署包中的 `mac/` 目录。
 
 文件名必须与以下格式一致：
-`SyncWatch同步观影-服务器-v2.1.7-x64.dmg`、`SyncWatch同步观影-服务器-v2.1.7-arm64.zip`（客户端同理）。只有真实存在且非空的文件才会出现在下载按钮和 `/api/public-config` 中。
+v2.2.6 正式资产使用 `SyncWatch-Server-macOS-v2.2.6-x64.dmg`、`SyncWatch-Server-macOS-v2.2.6-arm64.zip`（客户端同理）。旧的中文本地文件名仍可被服务器兼容读取；只有来自最终 Tag、真实存在、非空且通过平台/架构/闭包/启动/SHA-256 验证的文件才允许出现在下载按钮和 `/api/public-config` 中。
 
 ### 从 HTTPS 发布站点提供产物
 
@@ -60,3 +65,4 @@ GitHub Release 使用仅含 ASCII 的公共下载名，避免平台上传接口�
 ## Windows 发布机的可交付边界
 
 Windows 无法生成可运行、可签名和可公证的 macOS DMG。请在 macOS 主机或 macOS CI 运行 `bash scripts/build-macos.sh`，然后将生成的 DMG/ZIP 放入上述目录，或上传到 HTTPS 发布站点并配置 manifest。未配置真实产物时界面显示“尚未提供”是正确状态，不应下载一个伪造文件。
+

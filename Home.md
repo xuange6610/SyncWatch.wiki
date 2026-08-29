@@ -1,12 +1,13 @@
 # SyncWatch同步观影 Wiki
 
-和朋友、家人、情侣远程一起看电影。SyncWatch 是开源、自托管、跨平台的 Watch Party / 同步观影系统：房主启动自己的服务器，成员通过 Windows、Android、macOS 或浏览器加入同一房间，播放、暂停、拖动进度和倍速会保持同步。
+和朋友、家人、情侣远程一起看电影。SyncWatch 是开源、自托管的 Watch Party / 同步观影系统：房主启动自己的服务器，成员通过 Windows、Android 或浏览器加入同一房间，播放、暂停、拖动进度和倍速会保持同步；macOS 仅保留历史资产。
 
-你的服务器、你的影片、你的数据。GitHub Pages 只能展示界面和教程，不能替代真实服务器；要创建房间、上传媒体、聊天和开启公网访问，请下载 [最新 Release](https://github.com/xuange6610-oss/SyncWatch/releases/latest) 或按部署教程运行自己的实例。
+你的服务器、你的影片、你的数据。GitHub Pages 只能展示界面和教程，不能替代真实服务器；要创建房间、上传媒体、聊天和开启公网访问，请下载 [最新 Release](https://github.com/xuange6610/SyncWatch/releases/latest) 或按部署教程运行自己的实例。
+
 
 ## Wiki 导航
 
-1. [新手快速开始](01-新手快速开始) - 下载、双击启动、首次登录、修改密码、建房和邀请成员。
+1. [新手快速开始](01-新手快速开始) - 下载 v2.2.7、双击启动、首次登录、修改密码、建房和邀请成员。
 2. [管理中心逐按钮教程](02-管理中心) - 11 个模块、操作步骤、验证结果和真实截图。
 3. [成员连接与同步播放](03-成员连接与同步播放) - 局域网、公网、浏览器、客户端、Android 和播放控制。
 4. [公网访问与 Cloudflare Tunnel](04-公网访问与Cloudflare-Tunnel) - cloudflared、临时地址、固定域名和诊断。
@@ -30,20 +31,32 @@
 19. [云端媒体与商业部署](19-云端媒体与商业部署)
 20. [仓库文件地图](20-仓库文件地图)
 21. [发布文件完整说明](21-发布文件完整说明)
-22. [v2.1.7 更新公告](22-v2.1.7更新公告)
-23. [运行环境完整教程](23-运行环境完整教程)
-24. [参与贡献](24-参与贡献)
-25. [安全策略](25-安全策略)
-26. [产品说明](26-产品说明)
-27. [界面设计规范](27-界面设计规范)
-28. [社区行为准则](28-社区行为准则)
+22. [运行环境完整教程](23-运行环境完整教程)
+23. [参与贡献](24-参与贡献)
+24. [安全策略](25-安全策略)
+25. [产品说明](26-产品说明)
+26. [界面设计规范](27-界面设计规范)
+27. [社区行为准则](28-社区行为准则)
+28. [Wiki 维护与版本同步](31-Wiki维护与版本同步) - 每个版本更新后同步代码、测试、Markdown、GitHub Wiki 和 Pages HTML 的固定流程。
+
+## 版本公告
+
+- [v2.2.7 更新公告](37-v2.2.7更新公告) - 全屏锁定、F2 边看边聊、简洁模式、加入提示、主题双击入口和 Windows/Android 正式资产。
+- [v2.2.3 更新公告](34-v2.2.3更新公告) - 下载与线上状态以 v2.2.3 Release 的 26+2 文件门禁为准。
+- [v2.2.2 候选更新公告](33-v2.2.2更新公告) - 已合并并创建 Tag，但未创建 Release 或上传资产的历史候选。
+- [v2.2.0 更新公告](30-v2.2.0更新公告)
+- [v2.1.9 更新公告](29-v2.1.9更新公告)
+- [v2.1.8 更新公告](29-v2.1.8更新公告)
+- [v2.1.7 更新公告](22-v2.1.7更新公告)
 
 ## 快速入口
 
-- 在线展示：[xuange6610-oss.github.io/SyncWatch](https://xuange6610-oss.github.io/SyncWatch/)
-- 源码仓库：[github.com/xuange6610-oss/SyncWatch](https://github.com/xuange6610-oss/SyncWatch)
-- 常见错误：[仓库文档](https://github.com/xuange6610-oss/SyncWatch/blob/main/docs/troubleshooting.md)
-- 使用技巧：[仓库文档](https://github.com/xuange6610-oss/SyncWatch/blob/main/docs/tips-and-advantages.md)
+- 在线展示：[xuange6610.github.io/SyncWatch](https://xuange6610.github.io/SyncWatch/)
+- 源码仓库：[github.com/xuange6610/SyncWatch](https://github.com/xuange6610/SyncWatch)
+- 常见错误：[仓库文档](https://github.com/xuange6610/SyncWatch/blob/main/docs/troubleshooting.md)
+- 使用技巧：[仓库文档](https://github.com/xuange6610/SyncWatch/blob/main/docs/tips-and-advantages.md)
+
+应用页面顶栏“关于”和桌面服务器“帮助”菜单使用上面的同一项目主页与 Wiki 地址。v2.2.7 同时补齐注册名额申请的数量撤回/删除、账户密码状态与安全重置、服务器权威网页 URL 恢复及跨域边界；纯 Node.js 控制台用 `--help`、`--open-browser` 和 `服务器运行信息.txt` 提供等价管理入口，不会伪装成带 Electron 菜单的桌面程序。
 
 ## 安全边界
 
